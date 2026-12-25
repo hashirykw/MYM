@@ -1,0 +1,87 @@
+{
+ "cleanUrls": true,
+ "trailingSlash": false,
+ "redirects": [
+  {
+   "source": "/courses",
+   "destination": "/crash-course",
+   "permanent": true
+  },
+  {
+   "source": "/courses.html",
+   "destination": "/crash-course",
+   "permanent": true
+  },
+  {
+   "source": "/lessons",
+   "destination": "/free-lessons",
+   "permanent": true
+  },
+  {
+   "source": "/lessons.html",
+   "destination": "/free-lessons",
+   "permanent": true
+  },
+  {
+   "source": "/ai-check",
+   "destination": "/paper-checker",
+   "permanent": true
+  },
+  {
+   "source": "/ai-check.html",
+   "destination": "/paper-checker",
+   "permanent": true
+  },
+  {
+   "source": "/student",
+   "destination": "/student-portal",
+   "permanent": true
+  },
+  {
+   "source": "/student.html",
+   "destination": "/student-portal",
+   "permanent": true
+  },
+  {
+   "source": "/parent",
+   "destination": "/parent-portal",
+   "permanent": true
+  },
+  {
+   "source": "/parent.html",
+   "destination": "/parent-portal",
+   "permanent": true
+  },
+  {
+   "source": "/forte",
+   "destination": "/forte-institute",
+   "permanent": true
+  },
+  {
+   "source": "/forte.html",
+   "destination": "/forte-institute",
+   "permanent": true
+  },
+  {
+   "source": "/about",
+   "destination": "/sir-mym",
+   "permanent": true
+  },
+  {
+   "source": "/about.html",
+   "destination": "/sir-mym",
+   "permanent": true
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(img|audio|fonts)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=604800, stale-while-revalidate=86400"
+    }
+   ]
+  }
+ ]
+}

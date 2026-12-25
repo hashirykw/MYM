@@ -69,7 +69,7 @@ const WA=t=>'https://wa.me/923253025031?text='+encodeURIComponent(t),names=()=>[
 const fee=()=>{$$('.opt button').forEach(b=>b.setAttribute('aria-pressed',F.includes(b.dataset.s)));const sep=[...F].reduce((a,k)=>a+FEE[k],0),f=FEE[F]||0;$$('.fee').forEach(e=>e.textContent=f.toLocaleString('en-US'));$$('.fee-n').forEach(e=>e.textContent=F?names():'Choose at least one subject');$$('.fee-s').forEach(e=>e.textContent=!F?'':sep>f?`You save Rs. ${(sep-f).toLocaleString('en-US')} a month compared with separate fees.`:'Add a second subject to get a combined fee.');st.set('mym-sub',F);reg()};
 $$('.opt button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;F=[...'IPU'].filter(x=>x==k?!F.includes(k):F.includes(x)).join('');fee()});
 // accounts made on this device stand in for the real system until one is connected
-const ACC={all(){try{return JSON.parse(st.get('mym-acc'))||[]}catch(e){return[]}},add(x){const a=ACC.all();a.push(x);st.set('mym-acc',JSON.stringify(a.slice(-6)))}},go=n=>{if(B)location.hash=n;else location.href=n+'.html'};
+const ACC={all(){try{return JSON.parse(st.get('mym-acc'))||[]}catch(e){return[]}},add(x){const a=ACC.all();a.push(x);st.set('mym-acc',JSON.stringify(a.slice(-6)))}},go=n=>{if(B)location.hash=n;else location.href='/'+n+'-portal'};
 function reg(){}
 if($('f')){const f=$('f'),FS=$$('fieldset',f),V=i=>$(i).value.trim(),er=(i,m)=>{const e=$(i),p=e.parentElement.querySelector('.err');p.textContent=m;m?e.setAttribute('aria-invalid',true):e.removeAttribute('aria-invalid');return!m};let at=0;
   const tel=v=>/^(03\d{9}|\+\d{8,15})$/.test(v.replace(/[\s-]/g,'')),NX=['Next: the student','Next: a parent','Next: check it','Submit registration'];

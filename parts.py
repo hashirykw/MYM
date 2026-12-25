@@ -1,6 +1,10 @@
 # Shared pieces: icons, pictures, keys, header and footer
 import json, re
 SITE = 'https://mym.nexlyr.solutions'
+# public address of each page: mym.nexlyr.solutions/<name>
+NAMES = {'index':'home','courses':'crash-course','lessons':'free-lessons','ai-check':'paper-checker','student':'student-portal','parent':'parent-portal','forte':'forte-institute','about':'sir-mym'}
+def slug(s): return NAMES.get(s, s)
+def clean(h): return re.sub(r'(href=["\'])([a-z0-9-]+)\.html(#[\w-]+)?(["\'])', lambda m: f'{m[1]}/{slug(m[2])}{m[3] or ""}{m[4]}', h)
 # class f = the soft gold fill behind the line work
 I = dict(
  live='<rect class="f" x="9" y="13" width="30" height="18"/><rect x="5" y="9" width="38" height="26" rx="4"/><path d="M9 13h30v18H9z"/><path class="s" d="M21 17l8 5-8 5z"/><path d="M24 35v5M15 41h18"/><path d="M36 28h.1"/>',
@@ -79,11 +83,11 @@ CTA = '<section class="dark cta"><div class="w"><div class="glass up"><div><h2><
 CD = '<section class="dark cdn"><div class="w"><div class="cd" data-cd><b class="num">0</b><p></p></div>'+art("mountain",False)+'</div></section>'
 LD = json.dumps({"@context":"https://schema.org","@type":"Person","name":"Muhammad Yousuf Memon","url":SITE,"image":SITE+"/img/og.jpg","alternateName":["MYM","Sir MYM","Sir Yousuf Memon"],"jobTitle":"O Level and IGCSE teacher of Islamiyat and Pakistan Studies","worksFor":{"@type":"EducationalOrganization","name":"Forte Institute","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},"email":"connectwithforte@gmail.com","telephone":"+923253025031","sameAs":["https://www.instagram.com/forte.institute/"]},"sameAs":[YT,IG]})
 OG = {'index':'Sir Yousuf Memon on a chessboard of crystal and obsidian pieces','results':'All 992 grades published, 581 A* and A','courses':'Crash course May/June 2027','ai-check':'Paper checker','gallery':'The history sketchbook','forte':'Forte Institute','about':'Sir MYM'}
-def head(slug, t, d, V, extra=''):
-    url = SITE + ('/' if slug=='index' else f'/{slug}.html'); t=t.replace('&','&amp;'); o = slug if slug in OG else 'index'
+def head(page, t, d, V, extra='', base=''):
+    url = SITE + ('/' if page=='index' else '/' + slug(page)); t=t.replace('&','&amp;'); o = page if page in OG else 'index'
     im = f'{SITE}/img/og{"" if o=="index" else "-"+o}.jpg?v={V}'
     return f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{t}</title>
+<html lang="en"><head><meta charset="utf-8">{base}<title>{t}</title>
 {extra}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="{d}"><meta name="theme-color" content="#f3ecd9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1c1912" media="(prefers-color-scheme:dark)">
 <link rel="canonical" href="{url}"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Sir Yousuf Memon"><meta property="og:locale" content="en_GB"><meta property="og:url" content="{url}"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:image" content="{im}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{OG[o]}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{im}">
 <script>try{{const t=localStorage.getItem('mym-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>

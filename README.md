@@ -15,3 +15,5 @@ Website concept for Sir Yousuf Memon and Forte Institute, by Nexlyr Solutions. P
 2. Connect the AI answer check. Until then it shows a saved example.
 3. Portals are demos with sample data and no login.
 4. Get approval for the photo, student names and the quote.
+
+- Page addresses have no `.html`. Names are set in `NAMES` in `parts.py`; `vercel.json` is written by the build and redirects the old addresses.

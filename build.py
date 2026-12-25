@@ -108,8 +108,12 @@ P['register'] = ('Register for May/June 2027 | Sir Yousuf Memon, Forte Institute
 P['404'] = ('Page not found | Sir Yousuf Memon','This page does not exist.','<section class="ph" style="min-height:80svh"><div class="w"><div class="ht"><h1>Wrong <i class="ho">square</i></h1><p class="lead">This page does not exist or has moved.</p><div class="row" style="margin-top:26px">'+key('Go to the home page','index.html','home')+'</div></div>'+art('desert',False)+'</div></section>')
 V = hashlib.md5(b''.join(open(f,'rb').read() for f in ('css/site.css','js/site.js','js/hero.js','img/og.jpg'))).hexdigest()[:7]
 JS = f'<script src="js/lenis.min.js" defer></script><script src="js/site.js?v={V}" defer></script>'; HJ = f'<script src="js/hero.js?v={V}" defer></script>'
+RULES = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>'
 for s,(t,d,b) in P.items():
-    open(f'{s}.html','w').write(head(s,t,d,V,'<meta name="robots" content="noindex">\n' if s in('404','student','parent') else '') + f'<body>{header(s)}<main>{b}</main>{FOOT}{JS}{HJ if s=="index" else ""}</body></html>')
+    page = head(s,t,d,V,'<meta name="robots" content="noindex">\n' if s in('404','student','parent') else '','<base href="/">') + f'<body>{header(s)}<main>{b}</main>{FOOT}{JS}{HJ if s=="index" else ""}{RULES}</body></html>'
+    for f in ({'index':['index','home']}.get(s) or [slug(s)]): open(f'{f}.html','w').write(clean(page))
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{"" if s=="index" else s+".html"}</loc></url>' for s in P if s not in('404','student','parent'))+'</urlset>')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{"" if s=="index" else slug(s)}</loc></url>' for s in P if s not in('404','student','parent'))+'</urlset>')
+old = {k:v for k,v in NAMES.items() if k!='index'}
+json.dump({'cleanUrls':True,'trailingSlash':False,'redirects':[{'source':f'/{k}{x}','destination':f'/{v}','permanent':True} for k,v in old.items() for x in ('','.html')],'headers':[{'source':'/(img|audio|fonts)/(.*)','headers':[{'key':'Cache-Control','value':'public, max-age=604800, stale-while-revalidate=86400'}]}]}, open('vercel.json','w'), indent=1)
 print('built', len(P), 'pages', V)
