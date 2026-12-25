@@ -62,7 +62,7 @@ def card(n, t, p, tag='', cls='', i=0, href=''):
 def gh(t): return f'<div class="gh" data-fill aria-hidden="true">{t}</div>'
 def faq(i, q, a, o=''): return f'<details{o}><summary>{ic(i)}<span>{q}</span></summary><p>{a}</p></details>'
 def crest(n, name): return f'<span class="crest"><img src="img/st-{n}.webp" alt="{name}" loading="lazy" width="380" height="475"></span>'
-def play(src, label='Play the voice', cls=''): return f'<button class="play {cls}" data-a="audio/{src}.m4a" aria-label="{label}"><i></i><span class="wv" aria-hidden="true">' + ''.join(f'<s style="--v:{v}"></s>' for v in (.3,.55,.8,.45,1,.7,.35,.6,.95,.5,.75,.4,.85,.6,.3,.7,.5,.9,.4,.6)) + '</span><b>0:00</b></button>'
+def play(src, label='Play the voice', cls=''): return f'<button class="play {cls}" data-a="audio/{src}.mp3" aria-label="{label}"><i></i><span class="wv" aria-hidden="true">' + ''.join(f'<s style="--v:{v}"></s>' for v in (.3,.55,.8,.45,1,.7,.35,.6,.95,.5,.75,.4,.85,.6,.3,.7,.5,.9,.4,.6)) + '</span><b>0:00</b></button>'
 NAV = [('results','Results'),('gallery','Gallery'),('forte','Forte'),('about','Sir MYM')]
 DD = [('courses','fee','Crash course','Fees, papers, exam dates'),('lessons','play','Free lessons','354 videos on YouTube'),('services','lms','Services','Everything that is included'),('ai-check','ai','Paper checker','Marks, comments, model answer'),('student','stu','Student portal','Sign in or open the demo'),('parent','par','Parent portal','Marks, attendance, fees')]
 PAWN = '<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 3a7 7 0 0 1 4.7 12.200h2.3v3h-3c.3 6.3 1.8 9.8 5.5 13.300h1.5v5H5v-5h1.5C10.200 28 11.700 24.5 12 18.200H9v-3h2.3A7 7 0 0 1 16 3z"/></svg>'
