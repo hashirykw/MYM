@@ -76,7 +76,7 @@ async function hero() {
   let dirty = true, mx = 0, my = 0, cx = 0, cy = 0, seen = true, W = 0, D = 14, Y = 1.75, L = 1.55;
   const size = () => {
     W = stage.clientWidth; const H = stage.clientHeight, r = W / H; if (!W || !H) return;
-    ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.setSize(W, H, false); cam.aspect = r;
+    ren.setPixelRatio(Math.min(devicePixelRatio, 1.75)); ren.setSize(W, H, false); cam.aspect = r;
     const tall = r < 1.05, half = tall ? 1.65 : Math.min(3.3, 1.2 + r * 1.1);
     sides[0].position.x = -Math.round(half / SQ) * SQ; sides[1].position.x = Math.round(half / SQ) * SQ;
     D = tall ? 13.5 : 11.5; L = tall ? 2.75 : 1.95; Y = tall ? 2.5 : 1.9; cam.updateProjectionMatrix(); ren.shadowMap.needsUpdate = true; dirty = true;

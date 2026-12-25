@@ -5,6 +5,7 @@ Website concept for Sir Yousuf Memon and Forte Institute, by Nexlyr Solutions. P
 ## Editing
 - Text, fees, results and pages: edit `build.py`, then run `python3 build.py`. It rewrites every `.html` file, so do not edit those by hand.
 - Styles: `css/site.css`. Interactions: `js/site.js`. 3D hero: `js/hero.js`.
+- Pencil drawings: `art/*.svg` draw themselves beside sections, `img/art-*.webp` are the same scenes for cards and the gallery.
 - Hero photo: replace `img/yousuf-memon.webp` with another transparent image.
 
 ## Before launch
